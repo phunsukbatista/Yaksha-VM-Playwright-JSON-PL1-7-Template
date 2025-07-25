@@ -28,27 +28,27 @@ export class MyInfoPage {
   private tableYear : Locator;
   constructor(page: Page) {
     this.page = page;
-    this.tableYear = this.page.locator("(//div[@class='orangehrm-container']//div[@class='oxd-table-card'])[3]//button[@class='oxd-icon-button oxd-table-cell-action-space'][2]");
-    this.table = this.page.locator("//div[@class='orangehrm-container']");
-    this.languageComment= page.locator("//textarea[@class='oxd-textarea oxd-textarea--active oxd-textarea--resize-vertical']");
-    this.yearInput= page.locator("//input[@class='oxd-input oxd-input--active']");
-    this.skillInput= page.locator("//div[@class='oxd-select-text-input']");
-    this.delEducationBtn = page.locator("(//div[contains(@class,'orangehrm-container')])[2]//div[contains(@class,'oxd-table-card')][1]//i[contains(@class, 'bi-trash')]")
-    this.editEducationBtn=page.locator("(//div[contains(@class,'orangehrm-container')])[2]//div[contains(@class,'oxd-table-card')][1]//i[contains(@class, 'oxd-icon bi-pencil-fill')]")
-    this.gpa = page.locator("//div[@class='oxd-table-row oxd-table-row--with-border']/div[4]");
-    this.selectDropdown = page.locator("//div[text()='-- Select --']");
-    this.checkBox= page.locator("//i[@class='oxd-icon bi-check oxd-checkbox-input-icon']");
-    this.confirmDel = page.locator("//div[@class='orangehrm-modal-footer']/button[2]");
-    this.editBtn= page.locator("//div[@class='oxd-table-cell-actions']/button[2]");
-    this.delBtn= page.locator("//div[@class='oxd-table-cell-actions']/button[1]");
-    this.empList = page.locator("//div[@class='oxd-table-row oxd-table-row--with-border']/div[2]");
-    this.title =page.getByLabel('Job Title');
-    this.saveQualiBtn = page.locator("//button[text()=' Save ']");
-    this.compInput=page.locator("//input[@class='oxd-input oxd-input--active']");
-    this.expAddbtn = page.locator("//button[@class='oxd-button oxd-button--medium oxd-button--text']");
-    this.Myinfo = page.locator("text=My Info");
+    this.tableYear = this.page.locator("");
+    this.table = this.page.locator("");
+    this.languageComment= page.locator("");
+    this.yearInput= page.locator("");
+    this.skillInput= page.locator("");
+    this.delEducationBtn = page.locator("")
+    this.editEducationBtn=page.locator("")
+    this.gpa = page.locator("");
+    this.selectDropdown = page.locator("");
+    this.checkBox= page.locator("");
+    this.confirmDel = page.locator("");
+    this.editBtn= page.locator("");
+    this.delBtn= page.locator("");
+    this.empList = page.locator("");
+    this.title =page.getByLabel('');
+    this.saveQualiBtn = page.locator("");
+    this.compInput=page.locator("");
+    this.expAddbtn = page.locator("");
+    this.Myinfo = page.locator("");
     
-    this.qualificationBtn = page.locator("//a[text()='Qualifications']");
+    this.qualificationBtn = page.locator("");
     
   }
 
@@ -64,23 +64,6 @@ export class MyInfoPage {
  */
 
   async addQualification(compInput: string, jobTitle: string){
-    await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.expAddbtn.nth(0).click();
-
-    await this.compInput.nth(1).fill(compInput);
-    await this.page.locator("//label[text()='Job Title']").click();
-    await this.compInput.nth(2).fill(jobTitle);
-    await this.saveQualiBtn.click();
-    await this.page.waitForTimeout(7000);
-    const EmpList = this.empList.allInnerTexts();
-
-   return EmpList;
-   
-
-
-
   }
 
 
@@ -94,22 +77,6 @@ export class MyInfoPage {
  */
 
   async editQualification(editInput: string){
-    await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.editBtn.nth(0).click();
-    await this.page.waitForTimeout(3000);
-    await this.compInput.nth(1).fill(editInput);
-    await this.page.waitForTimeout(1000);
-    await this.page.locator("//label[text()='Job Title']").click();
-    await this.page.waitForTimeout(1000);
-    await this.compInput.nth(1).fill(editInput);
-    await this.saveQualiBtn.click();
-    await this.page.waitForTimeout(8000);
-    const EmpList = this.empList.allInnerTexts();
-
-    return EmpList ;
-
   }
 
 
@@ -126,25 +93,6 @@ export class MyInfoPage {
 
 
   async deleteQualification(delUser: string, jobTitle: string){
-    await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.expAddbtn.nth(0).click();
-
-    await this.compInput.nth(1).fill(delUser);
-    await this.page.locator("//label[text()='Job Title']").click();
-    await this.compInput.nth(2).fill(jobTitle);
-    await this.saveQualiBtn.click();
-    await this.page.waitForTimeout(7000);
-    const deleteBtn = this.page.locator(`xpath=//div[text()='${delUser}']/ancestor::div[contains(@class,'oxd-table-row')]//div[@class='oxd-table-cell-actions']/button[1]`).click();
-   // await this.delBtn.nth(0).click();
-    await this.page.waitForTimeout(2000);
-    await this.confirmDel.click();
-    await this.page.waitForTimeout(7000);
-    const EmpList = this.empList.allInnerTexts();
-
-    return EmpList;
-
   }
 
   /**
@@ -157,18 +105,6 @@ export class MyInfoPage {
 
 
   async deleteMultiple(){
-    await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.checkBox.nth(1).click();
-    await this.checkBox.nth(2).click();
-    await this.checkBox.nth(3).click();
-    await this.delBtn.nth(0).click();
-    await this.confirmDel.click();
-    await this.page.waitForTimeout(1500);
-    const toastMessage = await this.page.locator('.oxd-toast').nth(0).textContent();
-    return toastMessage ;
-
   }
 
 
@@ -183,20 +119,6 @@ export class MyInfoPage {
 
 
   async addEducation(GPA:string){
-    await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.expAddbtn.nth(1).click();
-    await this.page.waitForTimeout(2000);
-    await this.selectDropdown.click();
-    await this.page.keyboard.press('ArrowDown');
-    await this.page.keyboard.press('Enter');
-    await this.compInput.nth(4).fill(GPA);
-    await this.saveQualiBtn.click();
-    await this.page.waitForTimeout(6000); 
-    return this.gpa.allInnerTexts();
-
-
   }
 
   /**
@@ -209,36 +131,9 @@ export class MyInfoPage {
  */
 
   async editEducation(GPA:string){
-    await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.editEducationBtn.click();
-    await this.page.waitForTimeout(2000);
-    await this.compInput.nth(4).fill('2025');
-    await this.compInput.nth(4).fill(GPA);
-    await this.saveQualiBtn.click();
-    await this.page.waitForTimeout(5000);
-    return this.gpa.allInnerTexts();
   }
 
   async deleteEducation(GPA:string){
-    await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.expAddbtn.nth(1).click();
-    await this.page.waitForTimeout(2000);
-    await this.selectDropdown.click();
-    await this.page.keyboard.press('ArrowDown');
-    await this.page.keyboard.press('Enter');
-    await this.compInput.nth(4).fill(GPA);
-    await this.saveQualiBtn.click();
-    await this.page.waitForTimeout(5000);
-    await this.delEducationBtn.click();
-    await this.confirmDel.click();
-    await this.page.waitForTimeout(6000);
-    return this.gpa.allInnerTexts();
-
-
   }
 
   /**
@@ -251,19 +146,6 @@ export class MyInfoPage {
  */
 
   async addSkills(year : number){
-    await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.expAddbtn.nth(2).click();
-    await this.page.waitForTimeout(3000);
-    await this.skillInput.nth(0).click();
-    await this.page.keyboard.press('ArrowDown');
-    await this.page.keyboard.press('Enter');
-    await this.yearInput.nth(1).fill(year.toString());
-    await this.saveQualiBtn.nth(0).click();
-    await this.page.waitForTimeout(5000);
-    this.table.nth(2);
-    return await this.table.locator("//div[@role = 'row'][1]/div[3]/div").allInnerTexts();
   }
 
 /**
@@ -276,18 +158,6 @@ export class MyInfoPage {
  */
 
   async editSkills(year : number){
-     await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.tableYear.click();
-    await this.page.waitForTimeout(5000);
-    await this.yearInput.nth(4).fill(year.toString());
-    this.saveQualiBtn.nth(0).click();
-    await this.page.waitForTimeout(8000);
-    this.table.nth(2);
-    return await this.page.locator("//div[@role = 'row'][1]/div[3]/div").allInnerTexts();
-
-
   }
 
   /**
@@ -301,26 +171,6 @@ export class MyInfoPage {
 
 
   async addLanguage(comment: string){
-    await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.page.waitForTimeout(2000);
-    await this.expAddbtn.nth(3).click();
-    await this.page.waitForTimeout(4000);
-    await this.selectDropdown.nth(0).click();
-    await this.page.keyboard.press('ArrowDown');
-    await this.page.keyboard.press('Enter');
-    await this.selectDropdown.nth(0).click();
-    await this.page.keyboard.press('ArrowDown');
-    await this.page.keyboard.press('Enter');
-    await this.selectDropdown.nth(0).click();
-    await this.page.keyboard.press('ArrowDown');
-    await this.page.keyboard.press('Enter');
-    await this.languageComment.fill(comment);
-    await this.saveQualiBtn.click();
-    await this.page.waitForTimeout(7000);
-    await this.table.nth(3);
-    return await this.table.locator("//div[@role = 'row'][1]/div[5]/div").allInnerTexts();
   }
 
   /**
@@ -334,32 +184,6 @@ export class MyInfoPage {
 
 
   async deleteLanguage(editComment : string){
-
-   await this.Myinfo.click();
-    await this.page.waitForTimeout(2000);
-    await this.qualificationBtn.click();
-    await this.page.waitForTimeout(2000);
-    await this.expAddbtn.nth(3).click();
-    await this.page.waitForTimeout(3000);
-    await this.selectDropdown.nth(0).click();
-    await this.page.keyboard.press('ArrowDown');
-    await this.page.keyboard.press('Enter');
-    await this.selectDropdown.nth(0).click();
-    await this.page.keyboard.press('ArrowDown');
-    await this.page.keyboard.press('Enter');
-    await this.selectDropdown.nth(0).click();
-    await this.page.keyboard.press('ArrowDown');
-    await this.page.keyboard.press('Enter');
-    await this.languageComment.fill(editComment);
-    await this.saveQualiBtn.click();
-    await this.page.waitForTimeout(6000);
-    await this.page.locator(`xpath=//div[text()='${editComment}']/ancestor::div[contains(@class,'oxd-table-row')]//div[@class='oxd-table-cell-actions']/button[1]`).click();
-    await this.page.waitForTimeout(2000);
-    await this.confirmDel.click();
-    await this.page.waitForTimeout(6000);
-    await this.table.nth(3);
-    return await this.table.locator("//div[@role = 'row'][1]/div[5]/div").allInnerTexts();
-
   }
 
 
